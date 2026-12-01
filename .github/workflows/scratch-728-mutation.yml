@@ -1,0 +1,27 @@
+# Scratch run for bats-lang/quire#1188 (quire#728): mutation.yml's plan job (the matrix job is a cold build of bats and takes hours: not run here), reduced to what runs here. Quire's
+# file has `schedule` among its triggers, so a workflow the default branch runs is shown running
+# before it merges (keyword: text-lint gated, repository-prototype#509). The quire tree at the
+# head of #1188 is checked out where quire's file checks out its own.
+name: scratch-728-mutation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      groups: ${{ steps.groups.outputs.groups }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: bats-lang/quire
+          ref: e1df1b42bf133ea98f7e20be6545edacd0527212
+      - id: groups
+        run: |
+          echo "groups=$(scripts/ci-groups.py matrix | sed -n 's/^static=//p' | python3 -c 'import json,sys; print(json.dumps([g for g in json.load(sys.stdin) if g.startswith("mutation-")]))')" >> "$GITHUB_OUTPUT"
+      - name: The groups the matrix would run
+        run: echo '${{ steps.groups.outputs.groups }}'

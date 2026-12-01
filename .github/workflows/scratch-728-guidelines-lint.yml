@@ -1,0 +1,36 @@
+# Scratch run for bats-lang/quire#1188 (quire#728): guidelines-lint.yml as the head has it, reduced to what runs here. Quire's
+# file has `issue_comment` among its triggers, so a workflow the default branch runs is shown running
+# before it merges (keyword: text-lint gated, repository-prototype#509). The quire tree at the
+# head of #1188 is checked out where quire's file checks out its own.
+name: scratch-728-guidelines-lint
+
+on:
+  issue_comment:
+    types: [created, edited]
+  issues:
+    types: [opened, edited]
+
+permissions: {}
+
+concurrency:
+  group: scratch-728-guidelines-lint-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    if: github.event.comment.user.type != 'Bot'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      statuses: write
+      pull-requests: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: bats-lang/quire
+          ref: e1df1b42bf133ea98f7e20be6545edacd0527212
+      - name: Lint the text of the event
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tests/static/guidelines.py --github

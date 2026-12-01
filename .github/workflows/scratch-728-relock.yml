@@ -1,0 +1,29 @@
+# Scratch run for bats-lang/quire#1188 (quire#728): relock.yml as the head has it, calling the same relock-pins.yml at the same commit, reduced to what runs here. Quire's
+# file has `schedule` among its triggers, so a workflow the default branch runs is shown running
+# before it merges (keyword: text-lint gated, repository-prototype#509). The quire tree at the
+# head of #1188 is checked out where quire's file checks out its own.
+# publish is false (nothing is pushed here) and branch-prefix is its own, so that an open relock/
+# pull request here cannot hold the run (keyword: relock hold); quire's pins that have no caller
+# in this repository are left out, as in scratch-1118.
+name: scratch-728-relock
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  issues: write
+
+jobs:
+  relock:
+    uses: bats-lang/repository-prototype/.github/workflows/relock-pins.yml@2c1ee072464c01f2c47d8fe2f380e9b3c58751d4 # repository-prototype main 2c1ee07
+    secrets: inherit
+    with:
+      publish: 'false'
+      branch-prefix: scratch-728/
+      workflow-pins: |
+        bats-lang/repository-prototype/.github/workflows/canonical-files-check.yml
+      pin-copies: |
+        bats-lang/repository-prototype/.github/workflows/canonical-files-check.yml tools-ref

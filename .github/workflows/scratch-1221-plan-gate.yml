@@ -1,11 +1,10 @@
-# quire's .github/workflows/plan-gate.yml as bats-lang/quire#1232 adds it (the PR is
-# bats-lang/quire#1238, head acc8192dcd834a7a77db5c5e4ed04bfa5fd23a5a), on the default branch of
-# this repository, so that a run of a workflow the default branch runs exists
-# (bats-lang/repository-prototype#509, keyword: text-lint gated; plan-gate.yml has the triggers
-# issue_comment and pull_request_target). The one difference: the repository pitboss reads is
-# this one, bats-lang/relock-scratch, not bats-lang/quire. scratch-1232-check.yml is the
-# check-ready job of quire's check.yml, which the gate re-runs.
-name: scratch-1232-plan-gate
+# quire's .github/workflows/plan-gate.yml as bats-lang/quire#1222 (quire#1221) has it at its head
+# 16b3fe9d6fb77917b6194b23c19137152eca1ecb, on the default branch of this repository, so that a run of a workflow the
+# default branch runs exists (bats-lang/repository-prototype#509, keyword: text-lint gated; the file
+# has the triggers issue_comment and pull_request_target). The one difference: the repository pitboss
+# reads is this one, bats-lang/relock-scratch, not bats-lang/quire. scratch-1232-check.yml is the
+# check-ready job it re-runs. It replaces scratch-1232-plan-gate.yml (quire#1232 is closed).
+name: scratch-1221-plan-gate
 
 # check.yml's `check-ready` job reads pitboss's plan check (quire#1232, keyword: plan gate), but
 # a comment or a body edit starts no `check.yml` run. So a plan check posted, edited or
@@ -32,14 +31,14 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: scratch-1232-plan-gate-${{ github.event.issue.number || github.event.pull_request.number }}
-  cancel-in-progress: false
-
 jobs:
   recheck:
     # a plan check comment of a pull request, or an edit of a pull request's body
     if: (github.event_name == 'issue_comment' && github.event.issue.pull_request && startsWith(github.event.comment.body, 'Plan check')) || (github.event_name == 'pull_request_target' && github.event.changes.body)
+    # queue flood (quire#1221): the job's group, so a skipped comment never displaces a pending recheck; a newer recheck supersedes the older
+    concurrency:
+      group: plan-gate-${{ github.event.issue.number || github.event.pull_request.number }}
+      cancel-in-progress: true
     runs-on: ubuntu-24.04
     permissions:
       actions: write

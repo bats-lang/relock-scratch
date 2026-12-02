@@ -1,0 +1,1 @@
+The pull request whose comments and body edit run scratch-1221-guidelines-lint.yml and scratch-1221-plan-gate.yml from main, for bats-lang/quire#1222 (bats-lang/repository-prototype#509, keyword: text-lint gated). It is closed unmerged once the runs are cited.

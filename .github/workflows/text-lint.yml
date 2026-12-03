@@ -5,6 +5,7 @@
 # tools-ref is the same commit (a reusable workflow cannot read its own).
 # Fill COMMIT with a full 40-character commit SHA of dev-skill-up/pitboss and VERSION with
 # a comment naming it.
+# Touched by bats-lang/repository-prototype#876 so GitHub reads this pull_request_target workflow again.
 name: text-lint
 
 on:

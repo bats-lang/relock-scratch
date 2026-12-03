@@ -1,0 +1,1 @@
+probe for bats-lang/repository-prototype#876: does pull_request_target start

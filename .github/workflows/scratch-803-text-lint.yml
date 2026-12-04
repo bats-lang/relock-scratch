@@ -1,0 +1,19 @@
+# The shared text-lint-check.yml of bats-lang/repository-prototype#803 at its head, on the default
+# branch of this repository, so that the run the default branch makes for a pull request is the real
+# one (bats-lang/repository-prototype#509, keyword: text-lint gated). The pull request it lints is
+# a pull request that changes a workflow file (the files come from git diff of a checkout).
+name: scratch-803-text-lint
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  text-lint:
+    uses: bats-lang/repository-prototype/.github/workflows/text-lint-check.yml@9a5c1f4bead803d43c21886b6c0e025bad5ae9bf # repository-prototype worker/803 9a5c1f4
+    with:
+      tools-ref: 9a5c1f4bead803d43c21886b6c0e025bad5ae9bf

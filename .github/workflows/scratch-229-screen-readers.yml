@@ -1,0 +1,19 @@
+# The scratch page of pwa's tests/screen-readers read by NVDA and VoiceOver through pwa's
+# screen-readers.yml at pwa PR 347's head (bats-lang/pwa#229, keyword: text-lint gated): the run
+# that shows the workflow on both runners before that PR merges. By hand only.
+name: scratch-229-screen-readers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scratch:
+    uses: bats-lang/pwa/.github/workflows/screen-readers.yml@38dcc9ea4f8c21aeb6472a1e7cea8bfe553d9fa8
+    with:
+      playwright-config: playwright.config.js
+      serve-command: npx serve page -l 3738 --no-clipboard
+      working-directory: tests/screen-readers
+      node-version-file: ../../.nvmrc

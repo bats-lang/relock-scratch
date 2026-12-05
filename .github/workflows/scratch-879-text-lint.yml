@@ -1,0 +1,19 @@
+# The shared text-lint-check.yml of bats-lang/repository-prototype#879 at its head, a caller on
+# pull_request: the file of this branch runs, so the run is shown before anything merges here
+# (keyword: text-lint scratch). The pull request that adds it is the probe of #879: the run and
+# the commit status text-lint on its head.
+name: scratch-879-text-lint
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  text-lint:
+    uses: bats-lang/repository-prototype/.github/workflows/text-lint-check.yml@1348be9a6bff96a8b80a08cd007ad0762e00112f # repository-prototype worker/879 1348be9
+    with:
+      tools-ref: 1348be9a6bff96a8b80a08cd007ad0762e00112f

@@ -1,0 +1,19 @@
+# repository-prototype#876 scratch run: the changed text-lint-check.yml of
+# repository-prototype at 876e4bc9b13068215630d56883ad5132fbad9c77, called on pull_request
+# the way repository-prototype's own text-lint.yml now calls it (#509 scratch run)
+# not to be merged
+name: scratch-876-text-lint
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  text-lint:
+    uses: bats-lang/repository-prototype/.github/workflows/text-lint-check.yml@876e4bc9b13068215630d56883ad5132fbad9c77 # repository-prototype#876 head
+    with:
+      tools-ref: 876e4bc9b13068215630d56883ad5132fbad9c77

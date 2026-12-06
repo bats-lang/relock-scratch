@@ -1,3 +1,4 @@
+# scratch 803: renamed
 # Scratch run for bats-lang/quire#1188 (quire#728): guidelines-lint.yml as the head has it, reduced to what runs here. Quire's
 # file has `issue_comment` among its triggers, so a workflow the default branch runs is shown running
 # before it merges (keyword: text-lint gated, repository-prototype#509). The quire tree at the

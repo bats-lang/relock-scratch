@@ -1,3 +1,4 @@
+# scratch 803: one comment line added
 # quire's .github/workflows/plan-gate.yml as bats-lang/quire#1222 (quire#1221) has it at its head
 # 16b3fe9d6fb77917b6194b23c19137152eca1ecb, on the default branch of this repository, so that a run of a workflow the
 # default branch runs exists (bats-lang/repository-prototype#509, keyword: text-lint gated; the file

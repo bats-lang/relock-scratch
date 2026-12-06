@@ -1,0 +1,19 @@
+# repository-prototype#803 scratch run: the changed text-lint-check.yml of
+# repository-prototype at 7f4724527e3f2edfcbd2e20d3fadaa23e0be96c5, called on pull_request;
+# this file is the workflow file the pull request changes, read through git diff, not the files API
+# not to be merged
+name: scratch-803-moved
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  text-lint:
+    uses: bats-lang/repository-prototype/.github/workflows/text-lint-check.yml@7f4724527e3f2edfcbd2e20d3fadaa23e0be96c5 # repository-prototype#803 head
+    with:
+      tools-ref: 7f4724527e3f2edfcbd2e20d3fadaa23e0be96c5

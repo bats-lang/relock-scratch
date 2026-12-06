@@ -1,0 +1,19 @@
+# The shared text-lint-check.yml of bats-lang/repository-prototype#915 at its head, on pull_request:
+# the step "List the workflow files the pull request changes" only calls `text_lint changes`. The
+# pull request it lints changes a workflow file, on a branch cut behind main (the base has moved).
+# Not to be merged.
+name: scratch-915-text-lint
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  text-lint:
+    uses: bats-lang/repository-prototype/.github/workflows/text-lint-check.yml@6da62754c1de1556e1f7873e57416a3be1c3a181 # repository-prototype worker/915 6da6275
+    with:
+      tools-ref: 6da62754c1de1556e1f7873e57416a3be1c3a181

@@ -13,6 +13,31 @@ implement color_name (c) =
   | Green() => "green"
   | Blue() => "blue"
 
+#pub fn is_green (c: color): bool
+
+implement is_green (c) =
+  case+ c of
+  | Green() => true
+  | _ => false
+
+#pub fn print_color (c: color): void
+
+implement print_color (c) = let
+  val () = print_string("the color: ")
+  val () = print_string(color_name(c))
+  val () = print_string(", named")
+  val () = print_newline()
+in () end
+
+#pub fn prerr_color (c: color): void
+
+implement prerr_color (c) = let
+  val () = prerr_string("the color: ")
+  val () = prerr_string(color_name(c))
+  val () = prerr_string(", named")
+  val () = prerr_newline()
+in () end
+
 $UNITTEST.run begin
 
 fn test_each_color_is_named (): bool =

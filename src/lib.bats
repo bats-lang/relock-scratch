@@ -13,9 +13,20 @@ implement color_name (c) =
   | Green() => "green"
   | Blue() => "blue"
 
+#pub fn is_warm (c: color): bool
+
+implement is_warm (c) =
+  case+ c of
+  | Red() => true
+  | Green() => false
+  | Blue() => false
+
 $UNITTEST.run begin
 
 fn test_each_color_is_named (): bool =
   color_name(Red()) = "red" && color_name(Green()) = "green" && color_name(Blue()) = "blue"
+
+fn test_red_is_warm (): bool =
+  is_warm(Red())
 
 end

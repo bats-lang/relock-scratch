@@ -1,0 +1,6 @@
+[package]
+name = "scratch-940"
+kind = "lib"
+unsafe = false
+
+[dependencies]

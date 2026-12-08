@@ -1,0 +1,13 @@
+# A library's caller of repository-prototype's package-check.yml at the head of
+# bats-lang/repository-prototype#942 (#940, keyword: text-lint review): the pull
+# requests against this branch show text-lint's two checks red on their cases
+# and green on a control.
+name: check
+on:
+  pull_request:
+    branches: [scratch-940]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+jobs:
+  check:
+    uses: bats-lang/repository-prototype/.github/workflows/package-check.yml@7edfbbd58cdd036829c8346af5de3831b55a2094 # repository-prototype#942 head

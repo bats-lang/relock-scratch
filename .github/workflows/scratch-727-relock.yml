@@ -1,0 +1,28 @@
+# Scratch run for bats-lang/bats#727 (bats#726): bats's relock.yml as the head of #727 has it,
+# calling relock-pins.yml at the same commit (repository-prototype 346b042), reduced to what runs
+# here. bats's file has `schedule` among its triggers, so a workflow the default branch runs is
+# shown running before it merges (keyword: text-lint gated, repository-prototype#509).
+# publish is false (nothing is pushed here) and branch-prefix is its own, so that an open relock/
+# pull request here cannot hold the run (keyword: relock hold). bats's regenerate step (its own
+# scripts/bootstrap-c.sh of bootstrap/c) has no tree here and is left out, as quire's pins with no
+# caller here are left out in scratch-728-relock.
+name: scratch-727-relock
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  issues: write
+
+jobs:
+  relock:
+    uses: bats-lang/repository-prototype/.github/workflows/relock-pins.yml@346b042afe93f7c2b313d3d078210fd45ae55bdd # repository-prototype main 346b042
+    secrets: inherit
+    with:
+      publish: 'false'
+      branch-prefix: scratch-727/
+      workflow-pins: |
+        bats-lang/repository-prototype/.github/workflows/relock-pins.yml

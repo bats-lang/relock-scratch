@@ -10,4 +10,4 @@ on:
   workflow_dispatch:
 jobs:
   check:
-    uses: bats-lang/repository-prototype/.github/workflows/package-check.yml@0e476a4c6b42e2f443b5a8820494b2556934103e # repository-prototype#942 head
+    uses: bats-lang/repository-prototype/.github/workflows/package-check.yml@6a6984ac8bd981c7589a0a0f4f5d2650cff8fe43 # repository-prototype#942 head

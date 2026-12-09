@@ -20,7 +20,7 @@ jobs:
       run_url: ${{ steps.queue.outputs.run-url }}
       reason: ${{ steps.queue.outputs.reason }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Did the merge queue pass this commit
         id: queue
         uses: bats-lang/pwa/.github/actions/queue-passed@3cace57c2c9dde8923a5eef219a008791a85f54c # pwa main 3cace57

@@ -1,14 +1,11 @@
 # The caller template canonical-files-recheck.yml of bats-lang/repository-prototype#967 at its head, filled, with
-# a push trigger on this file so the merge that adds it starts the real run (bats-lang/repository-prototype#509,
-# keyword: text-lint gated): this repository's red pull requests are checked again and the status is posted
-# with this repository's own GITHUB_TOKEN.
+# a pull_request trigger so the pull request that adds it starts the real run, not merged
+# (bats-lang/repository-prototype#509, keyword: text-lint gated): this repository's red pull requests are
+# checked again and the status is posted with this repository's own GITHUB_TOKEN.
 name: scratch-967-recheck
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/scratch-967-recheck.yml
+  pull_request:
   schedule:
     - cron: '41 */3 * * *'
   workflow_dispatch:

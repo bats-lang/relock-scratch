@@ -1,0 +1,19 @@
+# capacitor-plugins#62 scratch run: text-lint-check.yml of repository-prototype at
+# f7c08d40621f70f8190f8e6b71bb5d7ef4e88708 (capacitor-plugins' pin), called on pull_request
+# the way capacitor-plugins' text-lint.yml calls it once refreshed to the template (#509 scratch run)
+# not to be merged
+name: scratch-capacitor-62-text-lint
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  text-lint:
+    uses: bats-lang/repository-prototype/.github/workflows/text-lint-check.yml@f7c08d40621f70f8190f8e6b71bb5d7ef4e88708 # repository-prototype main f7c08d4
+    with:
+      tools-ref: f7c08d40621f70f8190f8e6b71bb5d7ef4e88708

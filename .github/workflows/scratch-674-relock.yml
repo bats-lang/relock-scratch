@@ -1,0 +1,36 @@
+# Scratch run for bats-lang/bats#674 (bats#665): relock.yml as the head of #674 has it, calling
+# relock-pins.yml at the same commit (repository-prototype 67627cf), reduced to what runs here.
+# bats's file has `schedule` among its triggers, so a workflow the default branch runs is shown
+# running before it merges (keyword: text-lint gated, repository-prototype#509). What this run
+# exercises of the change is the pin lines: canonical-files-recheck.yml joins workflow-pins and
+# pin-copies (this repository has its caller of that file). The pins of text-lint-check.yml and
+# check-aggregate, which have no plain caller here, are left out. bats's regenerate step (`bats build`, then
+# `dist/debug/bats _bootstrap`) has no compiler tree here and is left out, as in scratch-727-relock;
+# its proof is CI's verify and fixpoint steps on #674.
+# publish is false (nothing is pushed here) and branch-prefix is its own, so that an open relock/
+# pull request here cannot hold the run (keyword: relock hold).
+name: scratch-674-relock
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  issues: write
+
+jobs:
+  relock:
+    uses: bats-lang/repository-prototype/.github/workflows/relock-pins.yml@67627cf51189f3032dff49d1431892733e523f23 # repository-prototype main 67627cf
+    secrets: inherit
+    with:
+      publish: 'false'
+      branch-prefix: scratch-674/
+      workflow-pins: |
+        bats-lang/repository-prototype/.github/workflows/relock-pins.yml
+        bats-lang/repository-prototype/.github/workflows/canonical-files-check.yml
+        bats-lang/repository-prototype/.github/workflows/canonical-files-recheck.yml
+      pin-copies: |
+        bats-lang/repository-prototype/.github/workflows/canonical-files-check.yml tools-ref
+        bats-lang/repository-prototype/.github/workflows/canonical-files-recheck.yml tools-ref

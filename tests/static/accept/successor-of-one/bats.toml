@@ -1,0 +1,6 @@
+[package]
+name = "successor-of-one"
+kind = "bin"
+
+[dependencies]
+"successor" = ""

@@ -1,0 +1,15 @@
+# The caller of repository-prototype's package-check.yml at the head of
+# bats-lang/repository-prototype#1033 (#523), for its scratch run (#509): a push to one of the
+# branches of the run starts it, so each form of tests/static has a run of its own.
+name: scratch-523-check
+
+on:
+  push:
+    branches: [scratch-523-fixtures, scratch-523-run-script, scratch-523-fixtures-red]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: bats-lang/repository-prototype/.github/workflows/package-check.yml@a503b3605668e571fc77041f4a0c025573c12165 # repository-prototype#1033 head

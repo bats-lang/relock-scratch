@@ -1,0 +1,6 @@
+[package]
+name = "successor-claimed-same"
+kind = "bin"
+
+[dependencies]
+"successor" = ""

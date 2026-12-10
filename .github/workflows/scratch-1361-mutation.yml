@@ -1,0 +1,84 @@
+# Scratch run for bats-lang/quire#1410 (quire#1361, relock-scratch#120): the mutation job of quire's
+# mutation.yml at the pull request's head, with its job watch steps (tools/job-watch, keyword: job
+# watch). Quire's file has `schedule` among its triggers, so a workflow the default branch runs is shown
+# running before it merges (keyword: text-lint gated, repository-prototype#509). Reduced: the check is a
+# stand-in of about 90 s that writes mutation.log and app.log where run.sh writes them (the real one is a
+# cold build of the app and hours of patsopt, the nightly's), the watch is 60 s instead of 600, and two
+# watch pairs of the fourteen are kept: the first ends ended=no and uploads, the second ends ended=yes
+# and its upload is skipped. Run on pull_request; the pull request is closed, not merged.
+name: scratch-1361-mutation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [scratch-1361]
+    name: mutation (${{ matrix.group }})
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: bats-lang/quire
+          ref: 581e4869746e4ef3b463dd4d86655134079bd836
+          fetch-depth: 2
+      - name: Set up bats
+        uses: bats-lang/bats/.github/actions/setup@820c5b420813169a0377e352e670323530a22f8f # bats main 820c5b4
+      # The check runs in the background and its output, a sample of the machine every 30 s and its end are
+      # kept in a directory that is uploaded every 10 minutes while it runs, so a lost runner, which uploads no
+      # log of its step, leaves what its death needs (tools/job-watch, keyword: job watch, #1361)
+      - name: Build the job watch command
+        working-directory: tools/job-watch
+        run: bats build
+      - name: Start the mutation check
+        env:
+          QUIRE_STATIC_WORK: ${{ runner.temp }}/quire-static
+        run: tools/job-watch/dist/debug/job_watch start "$RUNNER_TEMP/job-watch" sh -c 'mkdir -p "$QUIRE_STATIC_WORK" && for i in 1 2 3 4 5 6 7 8 9; do echo "check $i: exit 0 after 10 s" >> "$QUIRE_STATIC_WORK/mutation.log"; echo "app $i" >> "$QUIRE_STATIC_WORK/app.log"; sleep 10; done; echo "the stand-in check ended"'
+      - id: watch-1
+        name: The mutation check, second 0 to 60
+        run: tools/job-watch/dist/debug/job_watch watch "$RUNNER_TEMP/job-watch" 60 "$GITHUB_OUTPUT"
+      - name: Keep what the check wrote, minute 1
+        if: steps.watch-1.outputs.ended == 'no'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-${{ matrix.group }}-minute-1
+          path: |
+            ${{ runner.temp }}/job-watch
+            ${{ runner.temp }}/quire-static/mutation.log
+            ${{ runner.temp }}/quire-static/app.log
+          if-no-files-found: warn
+          retention-days: 14
+      - id: watch-2
+        name: The mutation check, second 60 to 120
+        run: tools/job-watch/dist/debug/job_watch watch "$RUNNER_TEMP/job-watch" 60 "$GITHUB_OUTPUT"
+      - name: Keep what the check wrote, minute 2
+        if: steps.watch-2.outputs.ended == 'no'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-${{ matrix.group }}-minute-2
+          path: |
+            ${{ runner.temp }}/job-watch
+            ${{ runner.temp }}/quire-static/mutation.log
+            ${{ runner.temp }}/quire-static/app.log
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Mutation check
+        run: tools/job-watch/dist/debug/job_watch finish "$RUNNER_TEMP/job-watch"
+      - name: Keep what the check wrote, end
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-${{ matrix.group }}-end
+          path: |
+            ${{ runner.temp }}/job-watch
+            ${{ runner.temp }}/quire-static/mutation.log
+            ${{ runner.temp }}/quire-static/app.log
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,7 +1,7 @@
-# quire's .github/workflows/plan-gate.yml as bats-lang/quire#1222 (quire#1221) has it at its head
-# 16b3fe9d6fb77917b6194b23c19137152eca1ecb, on the default branch of this repository, so that a run of a workflow the
+# quire's .github/workflows/plan-gate.yml as quire's main has it at
+# ac93bce0c4c2ce7bd690b333dab0ab3f4fef7672 (quire#1278), on the default branch of this repository, so that a run of a workflow the
 # default branch runs exists (bats-lang/repository-prototype#509, keyword: text-lint gated; the file
-# has the triggers issue_comment and pull_request_target). The one difference: the repository pitboss
+# has the triggers issue_comment and pull_request). The one difference: the repository pitboss
 # reads is this one, bats-lang/relock-scratch, not bats-lang/quire. scratch-1232-check.yml is the
 # check-ready job it re-runs. It replaces scratch-1232-plan-gate.yml (quire#1232 is closed).
 name: scratch-1221-plan-gate
@@ -21,12 +21,16 @@ name: scratch-1221-plan-gate
 # client and no command that reads a comment (bats#431); the one call is pitboss, a
 # third-party tool used as it is, pinned by commit.
 #
-# Safe on issue_comment and pull_request_target: both run this file as the default branch
-# has it, check out nothing and run no code of the pull request.
+# The body edit is a `pull_request` event: GitHub blocks `pull_request_target` in public
+# repositories since 2026-12-02 (its runs end in startup_failure, quire#1278,
+# bats-lang/repository-prototype#876), and the one call reads no secret and needs no base
+# context, only the job's own token. The workflow checks out nothing and runs no code of the
+# pull request; a pull request of this repository runs the file as its branch has it, and the
+# token's permissions are the job's below.
 on:
   issue_comment:
     types: [created, edited, deleted]
-  pull_request_target:
+  pull_request:
     types: [edited]
 
 permissions: {}
@@ -34,7 +38,7 @@ permissions: {}
 jobs:
   recheck:
     # a plan check comment of a pull request, or an edit of a pull request's body
-    if: (github.event_name == 'issue_comment' && github.event.issue.pull_request && startsWith(github.event.comment.body, 'Plan check')) || (github.event_name == 'pull_request_target' && github.event.changes.body)
+    if: (github.event_name == 'issue_comment' && github.event.issue.pull_request && startsWith(github.event.comment.body, 'Plan check')) || (github.event_name == 'pull_request' && github.event.changes.body)
     # queue flood (quire#1221): the job's group, so a skipped comment never displaces a pending recheck; a newer recheck supersedes the older
     concurrency:
       group: plan-gate-${{ github.event.issue.number || github.event.pull_request.number }}

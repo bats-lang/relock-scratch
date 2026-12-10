@@ -1,0 +1,41 @@
+# Scratch run for bats-lang/quire#1399 (quire#1397, relock-scratch#112): the change of quire's relock.yml, which
+# lists repository-prototype's artifact-upload action in workflow-pins, calling relock-pins.yml at the commit
+# quire's caller names. Quire's file has `schedule` among its triggers, so it has no run before it merges (keyword:
+# text-lint gated, repository-prototype#509); this one runs on the pull request that adds it, as #100 and #109 did.
+# The action is on repository-prototype main only from its head, so the caller whose pin moves is data on this
+# branch: `base` is this pull request's branch and `workflows-directory` is scratch-1397/workflows. publish is
+# false (nothing is pushed) and branch-prefix is its own, so an open relock/ pull request cannot hold the run
+# (keyword: relock hold); quire's pins that have no caller here are left out, as in scratch-914-relock.
+# The job `patch` prints the relock's change (its output `patch`, the staged diff gzipped and base64), so the
+# run shows which lines moved, the action's pin among them (relock-scratch#112, the review of quire#1399).
+name: scratch-1397-relock
+
+on:
+  pull_request:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  issues: write
+
+jobs:
+  relock:
+    uses: bats-lang/repository-prototype/.github/workflows/relock-pins.yml@fcd2d71de617bf8f85bd6850b432d6215277db79 # repository-prototype main fcd2d71
+    secrets: inherit
+    with:
+      publish: 'false'
+      branch-prefix: scratch-1397-patch/
+      base: ${{ github.head_ref }}
+      workflows-directory: scratch-1397/workflows
+      workflow-pins: |
+        bats-lang/repository-prototype/.github/actions/artifact-upload
+
+  patch:
+    needs: relock
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Print the relock's staged change
+        env:
+          PATCH: ${{ needs.relock.outputs.patch }}
+        run: printf '%s' "$PATCH" | base64 -d | gunzip

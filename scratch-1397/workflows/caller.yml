@@ -1,0 +1,21 @@
+# Data for the relock run of .github/workflows/scratch-1397-relock.yml (relock-scratch#112), not a workflow that
+# runs: the step of quire's check.yml that calls repository-prototype's artifact-upload action, pinned at the head
+# of repository-prototype#1009 (23f052876bfd06ac682ef4b85ca7bc9581b050cd), an older commit than main, so the relock
+# has a pin to move.
+name: scratch-1397-caller
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Upload Android project
+        id: upload-android
+        uses: bats-lang/repository-prototype/.github/actions/artifact-upload@23f052876bfd06ac682ef4b85ca7bc9581b050cd # repository-prototype main 23f0528
+        with:
+          name: quire-android
+          path: dist/android
+          retention-days: 1
+          wait-seconds: 60

@@ -1,0 +1,23 @@
+# Scratch file for bats-lang/quire#1392 (quire#914): quire's supersede.yml, at the commit of
+# supersede-check.yml before the one repository-prototype#997 merged, so that the relock of
+# scratch-914-relock.yml has a pin and a tools-ref to move. It runs only on a merge group, which
+# this repository has none of.
+name: scratch-914-supersede
+
+on:
+  merge_group:
+    types: [checks_requested]
+
+permissions: {}
+
+jobs:
+  cancel-superseded:
+    permissions:
+      actions: write
+      contents: read
+    uses: bats-lang/repository-prototype/.github/workflows/supersede-check.yml@3f01b593aa4e6f0c307684888154ab833293cbae # repository-prototype main 3f01b59
+    with:
+      tools-ref: 3f01b593aa4e6f0c307684888154ab833293cbae
+      workflow: check.yml
+      queue-ref: ${{ github.event.merge_group.head_ref }}
+      group-sha: ${{ github.event.merge_group.head_sha }}

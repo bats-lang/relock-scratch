@@ -1,0 +1,30 @@
+# Scratch run for bats-lang/quire#1392 (quire#914): the change of quire's relock.yml, which lists
+# supersede-check.yml in workflow-pins and its tools-ref in pin-copies, calling relock-pins.yml at
+# the commit quire's caller names. Quire's file has `schedule` among its triggers, so it has no run
+# before it merges (keyword: text-lint gated, repository-prototype#509); this one runs on the pull
+# request that adds it, as relock-scratch#100 did for quire#1368. scratch-914-supersede.yml holds the
+# pin to move. publish is false (nothing is pushed here) and branch-prefix is its own, so that an
+# open relock/ pull request here cannot hold the run (keyword: relock hold); quire's pins that have
+# no caller in this repository are left out, as in scratch-1369-relock.
+name: scratch-914-relock
+
+on:
+  pull_request:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  issues: write
+
+jobs:
+  relock:
+    uses: bats-lang/repository-prototype/.github/workflows/relock-pins.yml@fcd2d71de617bf8f85bd6850b432d6215277db79 # repository-prototype main fcd2d71
+    secrets: inherit
+    with:
+      publish: 'false'
+      branch-prefix: scratch-914/
+      workflow-pins: |
+        bats-lang/repository-prototype/.github/workflows/supersede-check.yml
+      pin-copies: |
+        bats-lang/repository-prototype/.github/workflows/supersede-check.yml tools-ref

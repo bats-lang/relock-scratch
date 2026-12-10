@@ -3,7 +3,7 @@
 # the commit quire's caller names. Quire's file has `schedule` among its triggers, so it has no run
 # before it merges (keyword: text-lint gated, repository-prototype#509); this one runs on the pull
 # request that adds it, as relock-scratch#100 did for quire#1368. The caller whose pin it moves,
-# scratch-914-supersede.yml, is on main (relock-scratch#111). publish is false (nothing is pushed here) and branch-prefix is its own, so that an
+# scratch-914-supersede.yml, is on main (relock-scratch#110). publish is false (nothing is pushed here) and branch-prefix is its own, so that an
 # open relock/ pull request here cannot hold the run (keyword: relock hold); quire's pins that have
 # no caller in this repository are left out, as in scratch-1369-relock.
 name: scratch-914-relock

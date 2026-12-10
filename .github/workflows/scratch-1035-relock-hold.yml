@@ -1,0 +1,46 @@
+# Scratch run for bats-lang/repository-prototype#1035 (#1032, quire#1409): relock-pins.yml at the
+# head of #1035 (34cbf6a), a reusable workflow, so no run of the pull request shows the change
+# (keyword: text-lint gated, repository-prototype#509). It runs on pull_request so that its own pull
+# request here runs it; that pull request is closed, not merged, once the job URL is cited in #1035.
+# branch-prefix is relock-hold/, the prefix of this repository's open pull request #29 (branch
+# relock-hold/2026-10-01), so the run is held (keyword: relock hold): with #1035 a held run relocks
+# against the newest pins and its output branch is #29's own branch, not one of the day. publish is
+# false, so nothing is pushed and #29 is not touched.
+name: scratch-1035-relock-hold
+
+on:
+  pull_request:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  issues: write
+
+jobs:
+  relock:
+    uses: bats-lang/repository-prototype/.github/workflows/relock-pins.yml@34cbf6a593bab873e3e94b8349233f6d2b26ef98 # repository-prototype#1035 head 34cbf6a
+    secrets: inherit
+    with:
+      publish: 'false'
+      branch-prefix: relock-hold/
+      workflow-pins: |
+        bats-lang/repository-prototype/.github/workflows/relock-pins.yml
+
+  hold-refreshed:
+    needs: relock
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    env:
+      HELD: ${{ needs.relock.outputs.held }}
+      CHANGED: ${{ needs.relock.outputs.changed }}
+      BRANCH: ${{ needs.relock.outputs.branch }}
+    steps:
+      - name: The held run relocked to the open pull request's own branch
+        run: |
+          set -eu
+          [ "$HELD" = 29 ] || { echo "::error::held is '$HELD', expected 29 (relock-hold/2026-10-01)"; exit 1; }
+          [ "$CHANGED" = yes ] || { echo "::error::the held run did not relock (changed='$CHANGED')"; exit 1; }
+          [ "$BRANCH" = relock-hold/2026-10-01 ] || { echo "::error::the branch is '$BRANCH', expected relock-hold/2026-10-01"; exit 1; }
+          echo "held by #29 and refreshed on its branch $BRANCH (changed=$CHANGED)"

@@ -40,7 +40,8 @@ jobs:
       - name: Start the mutation check
         env:
           QUIRE_STATIC_WORK: ${{ runner.temp }}/quire-static
-        run: tools/job-watch/dist/debug/job_watch start "$RUNNER_TEMP/job-watch" sh -c 'mkdir -p "$QUIRE_STATIC_WORK" && for i in 1 2 3 4 5 6 7 8 9; do echo "check $i: exit 0 after 10 s" >> "$QUIRE_STATIC_WORK/mutation.log"; echo "app $i" >> "$QUIRE_STATIC_WORK/app.log"; sleep 10; done; echo "the stand-in check ended"'
+        run: |
+          tools/job-watch/dist/debug/job_watch start "$RUNNER_TEMP/job-watch" sh -c 'mkdir -p "$QUIRE_STATIC_WORK" && for i in 1 2 3 4 5 6 7 8 9; do echo "check $i: exit 0 after 10 s" >> "$QUIRE_STATIC_WORK/mutation.log"; echo "app $i" >> "$QUIRE_STATIC_WORK/app.log"; sleep 10; done; echo "the stand-in check ended"'
       - id: watch-1
         name: The mutation check, second 0 to 60
         run: tools/job-watch/dist/debug/job_watch watch "$RUNNER_TEMP/job-watch" 60 "$GITHUB_OUTPUT"

@@ -1,0 +1,17 @@
+# Scratch run for bats-lang/repository-prototype#1093 (rp#1092, relock-scratch#125): package-check.yml at
+# the pull request's head, the "Install valgrind" step with its `apt-get update` first. A reusable
+# workflow runs from the caller's pin, and the pull request changes a file the base already has, so the
+# run is shown here (keyword: text-lint gated, repository-prototype#509). The step runs only with a
+# tests/dynamic directory and after `bats check`, so this branch carries a copy of bats-lang/arith with
+# its one dynamic test `word` at the root. Run on pull_request; the pull request is closed, not merged.
+name: scratch-1092-package-check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: bats-lang/repository-prototype/.github/workflows/package-check.yml@92ffc7978ec0bf3af25cb38e2e3ad8fa4e504277 # repository-prototype #1093 head

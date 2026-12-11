@@ -1,0 +1,41 @@
+# Scratch run for bats-lang/quire#1421 (quire#1393, relock-scratch#135): the `Set up bats` step of the
+# mutation job of quire's mutation.yml at the pull request's head, with the pin move to bats
+# 09bef84ea27a1dcc1dc1988923950762deca4e71. Quire's file has `schedule` among its triggers, so a workflow
+# the default branch runs is shown running before it merges (keyword: text-lint gated,
+# repository-prototype#509; precedents #112 and #120). Reduced: the check is a stand-in that prints what
+# the setup left (the real one is a cold build and hours of patsopt, the nightly's). Run on pull_request;
+# the pull request is closed, not merged.
+name: scratch-1421-mutation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [scratch-1421]
+    name: mutation (${{ matrix.group }})
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: bats-lang/quire
+          ref: a85a1e41fe7b1c5458bfa9de8ae8014f97a31cee
+          fetch-depth: 2
+      - name: Set up bats
+        uses: bats-lang/bats/.github/actions/setup@09bef84ea27a1dcc1dc1988923950762deca4e71 # bats main 09bef84
+        with:
+          # the checkout is of quire at this commit; the default (this repository's own head) is not in it
+          commit: a85a1e41fe7b1c5458bfa9de8ae8014f97a31cee
+      - name: Mutation check
+        run: |
+          grep -n 'bats/.github/actions/setup' .github/workflows/mutation.yml
+          cat .github/bats-version
+          echo "BATS_REPOSITORY=$BATS_REPOSITORY BATS_COMMIT=$BATS_COMMIT"
+          bats --version

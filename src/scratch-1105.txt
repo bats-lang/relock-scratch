@@ -1,0 +1,1 @@
+A file under src/ so that main has a commit that changed src/: the scratch run of bats-lang/repository-prototype#1112 (relock-scratch#133). There is no bats.toml here, so no run uploads an archive.

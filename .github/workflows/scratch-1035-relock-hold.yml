@@ -1,5 +1,5 @@
 # Scratch run for bats-lang/repository-prototype#1035 (#1032, quire#1409): relock-pins.yml at the
-# head of #1035 (34cbf6a), a reusable workflow, so no run of the pull request shows the change
+# head of #1035 (ce684e5), a reusable workflow, so no run of the pull request shows the change
 # (keyword: text-lint gated, repository-prototype#509). It runs on pull_request so that its own pull
 # request here runs it; that pull request is closed, not merged, once the job URL is cited in #1035.
 # branch-prefix is relock-hold/, the prefix of this repository's open pull request #29 (branch
@@ -19,9 +19,11 @@ permissions:
 
 jobs:
   relock:
-    uses: bats-lang/repository-prototype/.github/workflows/relock-pins.yml@34cbf6a593bab873e3e94b8349233f6d2b26ef98 # repository-prototype#1035 head 34cbf6a
+    uses: bats-lang/repository-prototype/.github/workflows/relock-pins.yml@ce684e534f3e6d2919601bd7a82a34fdf4a7d8bf # repository-prototype#1035 head ce684e5
     secrets: inherit
     with:
+      # the pull request's own head, which has tests/screen-readers' pnpm lock: the default base, main, has none
+      base: ${{ github.event.pull_request.head.sha }}
       publish: 'false'
       branch-prefix: relock-hold/
       workflow-pins: |
@@ -36,6 +38,7 @@ jobs:
       HELD: ${{ needs.relock.outputs.held }}
       CHANGED: ${{ needs.relock.outputs.changed }}
       BRANCH: ${{ needs.relock.outputs.branch }}
+      PATCH: ${{ needs.relock.outputs.patch }}
     steps:
       - name: The held run relocked to the open pull request's own branch
         run: |
@@ -43,4 +46,10 @@ jobs:
           [ "$HELD" = 29 ] || { echo "::error::held is '$HELD', expected 29 (relock-hold/2026-10-01)"; exit 1; }
           [ "$CHANGED" = yes ] || { echo "::error::the held run did not relock (changed='$CHANGED')"; exit 1; }
           [ "$BRANCH" = relock-hold/2026-10-01 ] || { echo "::error::the branch is '$BRANCH', expected relock-hold/2026-10-01"; exit 1; }
+          printf '%s' "$PATCH" | base64 -d | gunzip > "$RUNNER_TEMP/held.patch"
+          grep -Eq '^\+ *- uses: bats-lang/repository-prototype/\.github/workflows/relock-pins\.yml@[0-9a-f]{40} ' "$RUNNER_TEMP/held.patch" \
+            || grep -Eq '^\+ *uses: bats-lang/repository-prototype/\.github/workflows/relock-pins\.yml@[0-9a-f]{40} ' "$RUNNER_TEMP/held.patch" \
+            || { echo "::error::the held run did not move the relock-pins.yml pin"; cat "$RUNNER_TEMP/held.patch"; exit 1; }
+          ! grep -Eq '^\+ *uses: .*relock-pins\.yml@ce684e534f3e6d2919601bd7a82a34fdf4a7d8bf' "$RUNNER_TEMP/held.patch" \
+            || { echo "::error::the pin did not move off the head under test"; exit 1; }
           echo "held by #29 and refreshed on its branch $BRANCH (changed=$CHANGED)"

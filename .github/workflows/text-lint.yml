@@ -18,6 +18,6 @@ permissions:
 
 jobs:
   text-lint:
-    uses: bats-lang/repository-prototype/.github/workflows/text-lint-check.yml@f7c08d40621f70f8190f8e6b71bb5d7ef4e88708 # repository-prototype main f7c08d4
+    uses: bats-lang/repository-prototype/.github/workflows/text-lint-check.yml@b437a295a6ca515c918c875aa81c228226c386b8 # repository-prototype main b437a29
     with:
-      tools-ref: f7c08d40621f70f8190f8e6b71bb5d7ef4e88708
+      tools-ref: b437a295a6ca515c918c875aa81c228226c386b8

@@ -31,6 +31,9 @@ jobs:
           fetch-depth: 2
       - name: Set up bats
         uses: bats-lang/bats/.github/actions/setup@820c5b420813169a0377e352e670323530a22f8f # bats main 820c5b4
+        with:
+          # the checkout is of quire at this commit; the default (this repository's own head) is not in it
+          commit: 581e4869746e4ef3b463dd4d86655134079bd836
       # The check runs in the background and its output, a sample of the machine every 30 s and its end are
       # kept in a directory that is uploaded every 10 minutes while it runs, so a lost runner, which uploads no
       # log of its step, leaves what its death needs (tools/job-watch, keyword: job watch, #1361)

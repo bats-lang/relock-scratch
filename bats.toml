@@ -1,4 +1,6 @@
 [package]
-name = "arith"
+name = "scratch-949"
 kind = "lib"
-unsafe = true
+unsafe = false
+
+[dependencies]

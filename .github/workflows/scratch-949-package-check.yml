@@ -14,4 +14,4 @@ permissions:
 
 jobs:
   check:
-    uses: bats-lang/repository-prototype/.github/workflows/package-check.yml@eedca3ff24ec9bdb6407d20f608019e96c0db472 # repository-prototype #1101 head
+    uses: bats-lang/repository-prototype/.github/workflows/package-check.yml@d451c333671f30858f3dbcb914a5684e813bd8fa # repository-prototype #1101 head

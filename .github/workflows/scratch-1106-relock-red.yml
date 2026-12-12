@@ -1,0 +1,29 @@
+# Scratch run for bats-lang/repository-prototype#1106 (the Done-when's second item): relock-pins.yml
+# at a2ba375 (the merge of #1035, keyword: relock hold), a reusable workflow, so the run is here
+# (keyword: text-lint gated, repository-prototype#509). publish is 'true' and branch-prefix is
+# relock-red-1106/, so this repository's open pull request of branch relock-red-1106/2026-12-06 (the red
+# relock commit 109e460 of #84, red on canonical-files) holds the run: with #1035 the held run relocks
+# against the newest pins and force-pushes them to that pull request's branch. The base is the commit
+# d8c34e7 of #128 (tests/screen-readers has its pnpm lock there; main has none), so the pushed branch
+# does not hold this file. It runs on pull_request so that its own pull request here runs it.
+name: scratch-1106-relock-red
+
+on:
+  pull_request:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  issues: write
+
+jobs:
+  relock:
+    uses: bats-lang/repository-prototype/.github/workflows/relock-pins.yml@a2ba37530c9f1aa0c1ce706738bd2005535a89ea # repository-prototype main a2ba375
+    secrets: inherit
+    with:
+      base: d8c34e7eb76b3baaffc775ed1642f4f95adc738e
+      publish: 'true'
+      branch-prefix: relock-red-1106/
+      workflow-pins: |
+        bats-lang/repository-prototype/.github/workflows/relock-pins.yml

@@ -1,0 +1,17 @@
+# Scratch run for bats-lang/repository-prototype#1101 (rp#949): package-check.yml at the pull
+# request's head, whose mutants step now has a timeout-minutes. A reusable workflow runs from the
+# caller's pin, and the pull request changes a file the base already has, so the run is shown here
+# (keyword: text-lint gated, repository-prototype#509). The branch carries a small package
+# at its root (a match of two arms and the tests of both), so the steps run. Run on pull_request; the pull
+# request is closed, not merged.
+name: scratch-949-package-check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: bats-lang/repository-prototype/.github/workflows/package-check.yml@d451c333671f30858f3dbcb914a5684e813bd8fa # repository-prototype #1101 head

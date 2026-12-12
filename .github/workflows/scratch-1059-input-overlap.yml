@@ -1,0 +1,18 @@
+# A caller of input-overlap-check.yml at the head of bats-lang/repository-prototype#1083 (#1059:
+# the step "Find the commit of one relock cycle ago" is one call of input_overlap old-commit), so
+# that the run of a reusable workflow exists (bats-lang/repository-prototype#509, keyword: text-lint
+# gated). tools-ref is the same commit (a reusable workflow cannot read its own).
+name: scratch-1059-input-overlap
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  input-overlap:
+    uses: bats-lang/repository-prototype/.github/workflows/input-overlap-check.yml@f5293510a7a386b0aa9ac32e8d57b4432c7cfd09 # repository-prototype#1083 head f529351
+    with:
+      tools-ref: f5293510a7a386b0aa9ac32e8d57b4432c7cfd09

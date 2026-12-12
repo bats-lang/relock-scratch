@@ -13,6 +13,6 @@ permissions:
 
 jobs:
   input-overlap:
-    uses: bats-lang/repository-prototype/.github/workflows/input-overlap-check.yml@95b5f057b46666169ae4cfa5ba926f81659ed26c # repository-prototype#1083 head 95b5f05
+    uses: bats-lang/repository-prototype/.github/workflows/input-overlap-check.yml@f5293510a7a386b0aa9ac32e8d57b4432c7cfd09 # repository-prototype#1083 head f529351
     with:
-      tools-ref: 95b5f057b46666169ae4cfa5ba926f81659ed26c
+      tools-ref: f5293510a7a386b0aa9ac32e8d57b4432c7cfd09

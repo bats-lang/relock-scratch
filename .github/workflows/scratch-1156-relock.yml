@@ -1,0 +1,40 @@
+# Scratch run for bats-lang/repository-prototype#1156 (the action scan of relock-pins.yml), per
+# repository-prototype's CLAUDE.md "A workflow the default branch runs is shown running before it
+# merges" (#509). It runs on pull_request, so the pull request that adds it runs it. Both jobs scan
+# this repository's .github/workflows, which then holds the run script of the job `fixture` below:
+# `relock` calls relock-pins.yml at repository-prototype#1157's head a5ea8e4 and must pass "Collect
+# the releases of the actions" without listing o/r; `control` calls it at ce36949 (what
+# repository-prototype's relock.yml pins) and must fail that step, as the relock of 2026-12-11 did.
+# publish is false and each job has its own branch-prefix (keyword: relock hold). Not to be merged.
+name: scratch-1156-relock
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/scratch-1156-relock.yml'
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  issues: write
+
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: A run script that writes a caller
+        run: |
+          printf '    uses: o/r/.github/workflows/w.yml@%s\n' 6666666666666666666666666666666666666666
+  relock:
+    uses: bats-lang/repository-prototype/.github/workflows/relock-pins.yml@a5ea8e4bfc8bd6da8da72defa73b7aff3454e7ad # repository-prototype#1157 head a5ea8e4
+    secrets: inherit
+    with:
+      publish: 'false'
+      branch-prefix: scratch-1156/
+  control:
+    uses: bats-lang/repository-prototype/.github/workflows/relock-pins.yml@ce369491d6b618ddabc33a7d868f866cf147f42c # repository-prototype main ce36949
+    secrets: inherit
+    with:
+      publish: 'false'
+      branch-prefix: scratch-1156-control/

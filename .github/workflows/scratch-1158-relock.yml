@@ -7,7 +7,9 @@
 # the actions" must pass without listing o/r (the relock of 2026-12-11 failed there, #1156). base is
 # this pull request's head, so the scanned workflows hold that run script. The branch holds #128's
 # pnpm lock of tests/screen-readers (from #145's branch, its base), without which the npm step fails.
-# publish is false and the branch-prefix is its own (keyword: relock hold).
+# publish is false and the branch-prefix is its own (keyword: relock hold). Of relock.yml's
+# workflow-pins, package-check.yml is left out: no workflow here calls it, and the pin step refuses
+# a pin with no caller (run 48971810559), as scratch-727-relock leaves out pins with no caller here.
 name: scratch-1158-relock
 
 on:
@@ -37,5 +39,4 @@ jobs:
       base: ${{ github.event.pull_request.head.sha }}
       workflow-pins: |
         bats-lang/repository-prototype/.github/workflows/publish.yml
-        bats-lang/repository-prototype/.github/workflows/package-check.yml
         bats-lang/repository-prototype/.github/workflows/relock-pins.yml

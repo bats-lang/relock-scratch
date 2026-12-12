@@ -13,5 +13,5 @@ on:
   workflow_dispatch:
 jobs:
   publish:
-    uses: bats-lang/repository-prototype/.github/workflows/publish.yml@3bbc4e970b524ab4c51b0c527bd7f8894a36df24 # repository-prototype#1112 head 3bbc4e9
+    uses: bats-lang/repository-prototype/.github/workflows/publish.yml@86532bf420767d53089dd8b3299caea9bfe2d9c4 # repository-prototype#1112 head 86532bf
     secrets: inherit

@@ -1,11 +1,11 @@
 # Scratch run for bats-lang/pwa#404 (pwa#351): relock.yml as the head of #404 has it, calling the same
-# relock-pins.yml at the same commit, reduced to what runs here. pwa's file has `schedule` among its
-# triggers, so a workflow the default branch runs is shown running before it merges (keyword: text-lint
-# gated, repository-prototype#509). What this run exercises of the change is the second repin-command
-# line and the second repin-paths line: tools/android-sdk-pins/gradle-relock.sh and src/gradle_wrapper.bats
-# are the files of pwa#404's head, the source at the older pin 8.14.3. pwa's first command (the Android
-# SDK pins) has no pins here and is left out. publish is false (nothing is pushed here) and branch-prefix
-# is its own, so that an open relock/ pull request here cannot hold the run (keyword: relock hold).
+# relock-pins.yml at the same commit, with pwa's own repin-command and repin-paths, reduced to what runs
+# here. pwa's file has `schedule` among its triggers, so a workflow the default branch runs is shown running
+# before it merges (keyword: text-lint gated, repository-prototype#509). The tools directory and
+# src/gradle_wrapper.bats are those of pwa#404's head, the source at the older pin 8.14.3, so the run opens
+# the pull request that moves it. publish is true, in a branch prefix of its own (keyword: relock hold).
+# npm-ignore leaves tests/screen-readers out: it is an npm project with no pnpm lock (relock-scratch's own
+# fixture of pwa#229), which pnpm outdated refuses.
 name: scratch-351-relock
 
 on:
@@ -22,9 +22,11 @@ jobs:
     uses: bats-lang/repository-prototype/.github/workflows/relock-pins.yml@5d2a5e52b0e01476ecfb8041a8c4ca6c01a1fcb4 # repository-prototype main 5d2a5e5
     secrets: inherit
     with:
-      publish: 'false'
       branch-prefix: scratch-351/
+      npm-ignore: |
+        tests/screen-readers
       repin-command: |
-        sh tools/android-sdk-pins/gradle-relock.sh src/gradle_wrapper.bats
+        sh tools/android-sdk-pins/relock.sh tools/android-sdk-pins src/gradle_wrapper.bats
       repin-paths: |
+        tools/android-sdk-pins
         src/gradle_wrapper.bats

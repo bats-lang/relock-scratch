@@ -6,7 +6,7 @@
 # the releases of the actions" without listing o/r; `control` calls it at ce36949 (what
 # repository-prototype's relock.yml pins) and must fail that step, as the relock of 2026-12-11 did.
 # base is this pull request's head, so the scanned workflows hold that run script (the default, main,
-# does not); tests/screen-readers has no pnpm lock (#128), so the npm step leaves it alone.
+# does not). The branch holds #128's pnpm lock of tests/screen-readers, without which the npm step fails.
 # publish is false and each job has its own branch-prefix (keyword: relock hold).
 name: scratch-1156-relock
 
@@ -35,7 +35,6 @@ jobs:
       publish: 'false'
       branch-prefix: scratch-1156/
       base: ${{ github.event.pull_request.head.sha }}
-      npm-ignore: tests/screen-readers
   control:
     uses: bats-lang/repository-prototype/.github/workflows/relock-pins.yml@ce369491d6b618ddabc33a7d868f866cf147f42c # repository-prototype main ce36949
     secrets: inherit
@@ -43,4 +42,3 @@ jobs:
       publish: 'false'
       branch-prefix: scratch-1156-control/
       base: ${{ github.event.pull_request.head.sha }}
-      npm-ignore: tests/screen-readers

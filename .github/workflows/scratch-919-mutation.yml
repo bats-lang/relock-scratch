@@ -1,0 +1,35 @@
+# Scratch run for bats-lang/quire#1411 (quire#919, relock-scratch#137): the `groups` job of quire's mutation.yml
+# at the pull request's head, whose steps changed: the new `Set up bats` step, `Build the groups command`
+# (bats build --only debug in tests/static/lints) and `ci_groups . mutation-groups`. Quire's file has
+# `schedule` among its triggers, so a workflow only the default branch runs is shown running before it
+# merges (keyword: text-lint gated, repository-prototype#509; precedents #112, #120, #136). Run on
+# pull_request; the pull request is never closed.
+name: scratch-919-mutation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  groups:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    name: groups (scratch-919)
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: bats-lang/quire
+          ref: 34f95107f4a90997c91cbfe03cdd1388847ab0da
+          fetch-depth: 2
+      - name: Set up bats
+        uses: bats-lang/bats/.github/actions/setup@820c5b420813169a0377e352e670323530a22f8f # bats main 820c5b4
+        with:
+          # the checkout is of quire at this commit; the default (this repository's own head) is not in it
+          commit: 34f95107f4a90997c91cbfe03cdd1388847ab0da
+      - name: Build the groups command
+        working-directory: tests/static/lints
+        run: bats build --only debug
+      - id: groups
+        run: tests/static/lints/dist/debug/ci_groups . mutation-groups

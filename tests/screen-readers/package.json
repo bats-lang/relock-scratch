@@ -6,5 +6,6 @@
     "@guidepup/playwright": "0.21.0",
     "@playwright/test": "1.65.1",
     "serve": "14.2.8"
-  }
+  },
+  "packageManager": "pnpm@12.9.1"
 }

@@ -1,0 +1,54 @@
+# Scratch run for bats-lang/quire#1475: mutation.yml's matrix strategy (fail-fast false, max-parallel 4) on a
+# plan of 8 groups, with each group's work replaced by one wait, so the jobs API's started_at and completed_at
+# show at most 4 groups running at once. Quire's file has `schedule` among its triggers, so a workflow the default
+# branch runs is shown running before it merges (keyword: text-lint gated, repository-prototype#509).
+# The control job is the same matrix without max-parallel: its 8 groups run at once.
+name: scratch-1475-mutation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      groups: ${{ steps.groups.outputs.groups }}
+    steps:
+      - id: groups
+        run: echo 'groups=["mutation-1","mutation-2","mutation-3","mutation-4","mutation-5","mutation-6","mutation-7","mutation-8"]' >> "$GITHUB_OUTPUT"
+
+  mutation:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      # At most 4 of the org's ~20 runners, so a merge_group run arriving mid-nightly is not queued behind it (#1475)
+      max-parallel: 4
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
+    name: mutation (${{ matrix.group }})
+    steps:
+      - name: Start
+        run: echo 'mutation (${{ matrix.group }}) started'
+      # One wait so the running groups overlap in time: the jobs API's times then show the cap (#1475)
+      - name: Hold the runner
+        run: sleep 60
+
+  control:
+    needs: [plan, mutation]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
+    name: control (${{ matrix.group }})
+    steps:
+      - name: Start
+        run: echo 'control (${{ matrix.group }}) started'
+      - name: Hold the runner
+        run: sleep 60
